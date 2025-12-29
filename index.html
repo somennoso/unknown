@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>あなたは、観測された。</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: #0e0e0e;
+      color: #e0e0e0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .box {
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .note {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      margin-bottom: 2rem;
+    }
+    button {
+      background: #1f1f1f;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 12px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2a2a2a;
+    }
+    .loading {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      display: none;
+    }
+    .result {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .ad {
+      margin-top: 3rem;
+      opacity: 0.4;
+      font-size: 0.75rem;
+    }
+    .ad-message {
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>あなたは、観測された。</h1>
+    <div class="note">※この結果は記録されません</div>
+
+    <button id="startBtn">観測を開始する</button>
+
+<div class="loading" id="loading">
+  観測中<span id="dots">.</span>
+  <div class="ad-message">
+    ↓ぜひこの広告で暇を潰してください↓
+  </div>
+</div>
+
+    <div class="result" id="result"></div>
+
+    <div class="ad">
+      <!-- ここに広告を入れる -->
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "問題は発生していません。今のところは。",
+      "あなたは、まだ気づいていない。",
+      "選択は正しかった可能性があります。",
+      "観測は完了しましたが、記録は破棄されました。",
+      "今日は特に異常は見られません。",
+      "結果はあなたが決めるものです。"
+    ];
+
+    const rareMessages = [
+      "※例外が検出されました。",
+      "あなたは想定外です。",
+      "この画面を閉じないでください。"
+    ];
+
+    const btn = document.getElementById("startBtn");
+    const loading = document.getElementById("loading");
+    const result = document.getElementById("result");
+    const dots = document.getElementById("dots");
+
+    let dotCount = 1;
+    setInterval(() => {
+      dots.textContent = ".".repeat(dotCount);
+      dotCount = dotCount % 3 + 1;
+    }, 500);
+
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      result.style.display = "none";
+      loading.style.display = "block";
+
+      setTimeout(() => {
+        loading.style.display = "none";
+        result.style.display = "block";
+
+        const isRare = Math.random() < 0.08;
+        if (isRare) {
+          result.textContent =
+            rareMessages[Math.floor(Math.random() * rareMessages.length)];
+        } else {
+          result.textContent =
+            messages[Math.floor(Math.random() * messages.length)];
+        }
+      }, 2000 + Math.random() * 2000);
+    });
+  </script>
+</body>
+</html>
